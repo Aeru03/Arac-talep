@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Araç Talep Yönetimi</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-theme="dark">
+    <main class="container">
+      <section class="hero">
+        <h1>Araç Talep ve Onay Yönetim Paneli</h1>
+        <p>
+          Süper yönetici kontrolünde; talep, onay ve araç/şoför atama süreçlerini
+          tek ekrandan yönetin.
+        </p>
+        <div class="kpi">
+          <span class="pill">Web Uygulaması</span>
+          <span class="pill">RBAC Yetkilendirme</span>
+          <span class="pill">İzleyici Görünümü</span>
+          <span class="pill" id="roleCount"></span>
+          <span class="pill" id="stepCount"></span>
+        </div>
+        <div class="toolbar">
+          <button id="themeToggle" type="button">Tema Değiştir</button>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="roller">
+        <article class="card"><span class="badge">Süper Yönetici</span><div>Kullanıcı, araç, şoför ve birim yönetimi</div></article>
+        <article class="card"><span class="badge">Kullanıcı</span><div>Talep oluşturma ve durum takibi</div></article>
+        <article class="card"><span class="badge">Birim Yöneticisi</span><div>Birim talebini onaylama/reddetme</div></article>
+        <article class="card"><span class="badge">İdare</span><div>Birim onayı olsa da olmasa da nihai karar</div></article>
+        <article class="card"><span class="badge">Şoför Yönetimi</span><div>İdare onaylı taleplere araç-şoför atama</div></article>
+        <article class="card"><span class="badge">İzleyici</span><div>Sadece atanmış talepleri görüntüleme</div></article>
+      </section>
+
+      <section class="flow">
+        <h2>Görev Akışı</h2>
+        <ol>
+          <li>Kullanıcı araç talebi oluşturur.</li>
+          <li>Birim yöneticisi talebi değerlendirir.</li>
+          <li>İdare onayı verilir.</li>
+          <li>Şoför yönetimi araç ve şoför ataması yapar.</li>
+          <li>Talep sahibine bilgilendirme yapılır.</li>
+        </ol>
+        <a class="cta" href="#" role="button">Süreç Hazır</a>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
