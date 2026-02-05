@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Araç Talep Yönetimi</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --card: #1f2937;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --primary: #3b82f6;
+        --success: #10b981;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(180deg, var(--bg), #020617);
+        color: var(--text);
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      .hero {
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid #374151;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      h1 { margin: 0 0 10px; font-size: 30px; }
+      p { margin: 0; color: var(--muted); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid #374151;
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(59,130,246,0.15);
+        color: #93c5fd;
+        margin-bottom: 8px;
+      }
+      .flow {
+        margin-top: 22px;
+        background: var(--panel);
+        border: 1px solid #374151;
+        border-radius: 14px;
+        padding: 18px;
+      }
+      ol { margin: 0; padding-left: 18px; }
+      li { margin: 8px 0; color: var(--text); }
+      .kpi {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(16,185,129,0.15);
+        color: #6ee7b7;
+        border: 1px solid rgba(16,185,129,0.3);
+        font-size: 13px;
+      }
+      .cta {
+        margin-top: 20px;
+        display: inline-block;
+        text-decoration: none;
+        color: white;
+        background: var(--primary);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Araç Talep ve Onay Yönetim Paneli</h1>
+        <p>
+          Süper yönetici kontrolünde; talep, onay ve araç/şoför atama süreçlerini
+          tek ekrandan yönetin.
+        </p>
+        <div class="kpi">
+          <span class="pill">Web Uygulaması</span>
+          <span class="pill">RBAC Yetkilendirme</span>
+          <span class="pill">İzleyici Görünümü</span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="roller">
+        <article class="card"><span class="badge">Süper Yönetici</span><div>Kullanıcı, araç, şoför ve birim yönetimi</div></article>
+        <article class="card"><span class="badge">Kullanıcı</span><div>Talep oluşturma ve durum takibi</div></article>
+        <article class="card"><span class="badge">Birim Yöneticisi</span><div>Birim talebini onaylama/reddetme</div></article>
+        <article class="card"><span class="badge">İdare</span><div>Birim onayı olsa da olmasa da nihai karar</div></article>
+        <article class="card"><span class="badge">Şoför Yönetimi</span><div>İdare onaylı taleplere araç-şoför atama</div></article>
+        <article class="card"><span class="badge">İzleyici</span><div>Sadece atanmış talepleri görüntüleme</div></article>
+      </section>
+
+      <section class="flow">
+        <h2>Görev Akışı</h2>
+        <ol>
+          <li>Kullanıcı araç talebi oluşturur.</li>
+          <li>Birim yöneticisi talebi değerlendirir.</li>
+          <li>İdare onayı verilir.</li>
+          <li>Şoför yönetimi araç ve şoför ataması yapar.</li>
+          <li>Talep sahibine bilgilendirme yapılır.</li>
+        </ol>
+        <a class="cta" href="/docs" target="_blank" rel="noreferrer">API Dokümantasyonunu Aç</a>
+      </section>
+    </main>
+  </body>
+</html>

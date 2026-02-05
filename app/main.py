@@ -1,6 +1,8 @@
+from pathlib import Path
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from app.auth import get_current_role, get_current_user_id
 from app.models import (
@@ -18,6 +20,12 @@ from app.models import (
 from app.storage import store
 
 app = FastAPI(title="Arac Talep API")
+
+
+@app.get("/", response_class=HTMLResponse)
+def home() -> HTMLResponse:
+    index_path = Path(__file__).resolve().parent.parent / "web" / "index.html"
+    return HTMLResponse(index_path.read_text(encoding="utf-8"))
 
 
 def require_role(current: Role, allowed: set[Role]) -> None:
